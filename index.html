@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Neuropsych Practice Playbook — Santa Cruz / Silicon Valley</title>
+<style>
+:root {
+  --primary: #1a3a5c;
+  --accent: #2e7dd1;
+  --accent2: #e8f2fc;
+  --highlight: #f0a500;
+  --text: #1e1e2e;
+  --muted: #5a6a7a;
+  --border: #d0dce8;
+  --bg: #f5f8fc;
+  --card: #ffffff;
+  --green: #1a7a4a;
+  --red: #c0392b;
+  --tag-yes: #d4edda;
+  --tag-yes-text: #155724;
+  --tag-no: #f8d7da;
+  --tag-no-text: #721c24;
+  --tag-opt: #fff3cd;
+  --tag-opt-text: #856404;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* HEADER */
+.pb-header {
+  background: linear-gradient(135deg, var(--primary) 60%, #2563a8 100%);
+  color: #fff;
+  padding: 48px 40px 36px;
+  border-bottom: 4px solid var(--highlight);
+}
+.pb-header .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a8c8f0;
+  margin-bottom: 10px;
+}
+.pb-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.pb-header .subtitle {
+  font-size: 1rem;
+  color: #c8ddf0;
+  max-width: 700px;
+}
+.pb-header .meta {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #8aadd0;
+}
+
+/* TOC NAV */
+.toc-bar {
+  background: var(--primary);
+  padding: 0 40px;
+  border-bottom: 1px solid #122840;
+  display: flex;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.toc-bar a {
+  display: inline-block;
+  padding: 12px 15px;
+  color: #c8ddf0;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.toc-bar a:hover, .toc-bar a.active {
+  color: #fff;
+  border-bottom-color: var(--highlight);
+  background: rgba(255,255,255,0.05);
+}
+
+/* MAIN LAYOUT */
+.pb-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* SECTION */
+.pb-section {
+  margin-bottom: 60px;
+  scroll-margin-top: 56px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.section-num {
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* STAT CARDS */
+.exec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.exec-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.exec-card .big {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.exec-card .label {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.exec-card.green .big { color: var(--green); }
+.exec-card.gold .big  { color: var(--highlight); }
+.exec-card.red .big   { color: var(--red); }
+
+/* CALLOUT */
+.callout {
+  background: var(--accent2);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.callout.green { background: #eaf7ef; border-color: var(--green); }
+.callout.gold  { background: #fff8e6; border-color: var(--highlight); }
+.callout.red   { background: #fdf0ef; border-color: var(--red); }
+.callout strong { color: var(--primary); }
+
+/* TABLE */
+.pb-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.pb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.pb-table thead {
+  background: var(--primary);
+  color: #fff;
+}
+.pb-table thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pb-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.pb-table tbody tr:nth-child(even) { background: #f7fafd; }
+.pb-table tbody tr:hover { background: var(--accent2); }
+.pb-table td {
+  padding: 10px 14px;
+  vertical-align: top;
+}
+.pb-table td a { color: var(--accent); text-decoration: none; }
+.pb-table td a:hover { text-decoration: underline; }
+.pb-table tfoot td {
+  background: #f0f5fa;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 13px;
+  padding: 10px 14px;
+  border-top: 2px solid var(--border);
+}
+
+/* TAGS */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.tag-yes { background: var(--tag-yes); color: var(--tag-yes-text); }
+.tag-no  { background: var(--tag-no);  color: var(--tag-no-text); }
+.tag-opt { background: var(--tag-opt); color: var(--tag-opt-text); }
+
+/* CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+.card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.card ul { padding-left: 18px; font-size: 13.5px; }
+.card ul li { margin-bottom: 6px; }
+.card .note { margin-top: 10px; font-size: 12px; color: var(--muted); font-style: italic; }
+
+/* STEP LIST */
+.step-list { list-style: none; padding: 0; }
+.step-list li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  align-items: flex-start;
+}
+.step-num {
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-content { flex: 1; }
+.step-content strong { display: block; font-size: 14px; color: var(--primary); margin-bottom: 3px; }
+.step-content span { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* SUBSECTION TITLE */
+.sub-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 28px 0 12px;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+}
+
+/* PRICE */
+.price-main { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+.price-unit { font-size: 12px; color: var(--muted); margin-left: 2px; }
+
+/* HIGHLIGHT ROW */
+.row-highlight td { background: #fffbf0 !important; }
+
+/* FOOTER */
+.pb-footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .pb-header { padding: 32px 20px 24px; }
+  .pb-header h1 { font-size: 1.5rem; }
+  .toc-bar { padding: 0 6px; }
+  .toc-bar a { font-size: 10.5px; padding: 10px 8px; }
+  .pb-body { padding: 24px 12px 60px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="pb-header">
+  <div class="eyebrow">Business Playbook &mdash; Confidential</div>
+  <h1>Neuropsychological Assessment Practice<br>Launch Playbook</h1>
+  <div class="subtitle">A complete operational guide for opening an IQ &amp; cognitive testing practice serving private school admission families in the Santa Cruz / Silicon Valley corridor — ZIP 95033 region.</div>
+  <div class="meta">Coverage Area: 50-mile radius of 95033 &nbsp;|&nbsp; Market: Private School Admissions &amp; Gifted Testing &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; February 2026</div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="toc-bar">
+  <a href="#exec">Executive Summary</a>
+  <a href="#schools">School Requirements</a>
+  <a href="#market">Market Analysis</a>
+  <a href="#competitors">Competitors &amp; Pricing</a>
+  <a href="#business">Business Setup</a>
+  <a href="#banking">Banking &amp; Payments</a>
+  <a href="#hipaa">HIPAA &amp; Compliance</a>
+  <a href="#office">Office &amp; Software</a>
+  <a href="#pricing">Your Pricing Strategy</a>
+  <a href="#marketing">Marketing &amp; Referrals</a>
+  <a href="#timeline">Launch Timeline</a>
+</nav>
+
+<div class="pb-body">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- EXEC SUMMARY                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="exec">
+  <div class="section-header">
+    <div class="section-num">&#9733;</div>
+    <h2>Executive Summary</h2>
+  </div>
+
+  <div class="exec-grid">
+    <div class="exec-card">
+      <div class="big">930+</div>
+      <div class="label">Private Schools in 50-mi Radius</div>
+    </div>
+    <div class="exec-card green">
+      <div class="big">3</div>
+      <div class="label">Schools That Mandate IQ Testing for Admissions</div>
+    </div>
+    <div class="exec-card gold">
+      <div class="big">$700–$1,150</div>
+      <div class="label">Market Rate — Admissions IQ Test</div>
+    </div>
+    <div class="exec-card red">
+      <div class="big">950–1,600</div>
+      <div class="label">Est. Annual Tests Needed — Primary Schools</div>
+    </div>
+    <div class="exec-card green">
+      <div class="big">$336K+</div>
+      <div class="label">Realistic Solo Year-1 Annual Gross</div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>The Opportunity:</strong> Three gifted-focused private schools within 50 miles of ZIP 95033 — The Harker School, The Nueva School, and Helios School — explicitly <em>require</em> a WPPSI-IV or WISC-V as a mandatory part of their admissions application. Harker alone receives 1,700+ applications/year; the IQ test is required for all K–Grade 2 applicants. Together, these three schools generate an estimated 950–1,600 tests per year at the current market rate of $700–$1,150 per test. That's a $665K–$1.3M annual revenue market — and that's before adding gifted program identification, Mensa qualification, GATE testing, accommodation documentation, and full neuropsych evaluations.
+  </div>
+
+  <div class="callout gold">
+    <strong>Your Competitive Edge:</strong> The dominant market player (Dr. Estupinian, Los Gatos) has locked up "preferred psychologist" status at Harker and built school-specific websites. The gaps: weekend/evening availability, Mandarin-language bilingual testing, faster report turnaround (3–5 business days vs. 1 week standard), and transparent online booking. A newly credentialed practice that secures preferred provider status at even one of the three primary schools and differentiates on speed, availability, or language has a clear and defensible market entry.
+  </div>
+
+  <div class="callout">
+    <strong>Business Model:</strong> Solo boutique practice. Self-pay only to start — admissions IQ tests are almost never covered by insurance, simplifying operations. Target: 8 evaluations/month at $825–$1,150 average fee = $79,200–$110,400 gross/year from IQ testing alone. Add comprehensive neuropsych evaluations at $3,000–$5,000 and the revenue picture changes dramatically. A mixed-service practice targeting 8 full evals/month reaches $288,000–$480,000 annually, solo.
+  </div>
+
+  <div class="sub-title">Revenue Scenario Projections</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Service Mix</th>
+          <th>Evals/Month</th>
+          <th>Avg. Fee</th>
+          <th>Annual Gross</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Launch — IQ Testing Only</td>
+          <td>Admissions IQ (WISC-V/WPPSI)</td>
+          <td>8</td>
+          <td>$900</td>
+          <td>$86,400</td>
+        </tr>
+        <tr class="row-highlight">
+          <td><strong>Solo Full Practice</strong></td>
+          <td>IQ + neuropsych mix</td>
+          <td>8</td>
+          <td>$3,500</td>
+          <td><strong>$336,000</strong></td>
+        </tr>
+        <tr>
+          <td>Solo + Psychometrist</td>
+          <td>Full battery evals + IQ testing</td>
+          <td>12</td>
+          <td>$3,200</td>
+          <td>$460,800</td>
+        </tr>
+        <tr>
+          <td>2-Clinician Practice</td>
+          <td>Full battery + IQ mix</td>
+          <td>20</td>
+          <td>$3,000</td>
+          <td>$720,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SCHOOL REQUIREMENTS                                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="schools">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>School IQ &amp; Testing Requirements</h2>
+  </div>
+
+  <div class="callout green">
+    <strong>Key Finding:</strong> Of 21 major private schools reviewed within 50 miles of ZIP 95033, only 3 explicitly <em>require</em> an IQ/cognitive test as a mandatory admissions requirement — and all three are gifted-focused schools. This is your core demand pool. All data sourced from individual school admissions pages; verify annually as requirements can change.
+  </div>
+
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>School</th>
+          <th>Grades</th>
+          <th>IQ Test Required?</th>
+          <th>Tests Accepted</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>The Harker School</strong><br><a href="https://www.harker.org" target="_blank">harker.org</a></td>
+          <td>K–12</td>
+          <td><span class="tag tag-yes">Required (K–2)</span></td>
+          <td>WPPSI-IV or WISC-V</td>
+          <td>Required for TK–Grade 2 only. ~110–120+ FSIQ typically invited to interview. Grades 3–11 use ISEE. ~1,700+ total applicants/year.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>The Nueva School</strong><br><a href="https://www.nuevaschool.org" target="_blank">nuevaschool.org</a></td>
+          <td>PreK–12</td>
+          <td><span class="tag tag-yes">Required (PreK–8)</span></td>
+          <td>WPPSI-IV or WISC-V</td>
+          <td>Required for PreK–Grade 8. ~130+ FSIQ (98th percentile) expected. Enrollment ~860 K–8 students. IQ not required or accepted for Upper School (9–12).</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Helios School</strong><br><a href="https://www.heliosschool.org" target="_blank">heliosschool.org</a></td>
+          <td>K–8</td>
+          <td><span class="tag tag-yes">Required</span></td>
+          <td>WPPSI-IV or WISC-V</td>
+          <td>Required for all grades. No minimum FSIQ stated; full report reviewed holistically.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Tessellations School</strong></td>
+          <td>K–8</td>
+          <td><span class="tag tag-opt">Strongly Encouraged</span></td>
+          <td>IQ test "if available"</td>
+          <td>Cupertino-based gifted school. IQ optional but strongly encouraged. Score not published as minimum.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Saint Andrew's Episcopal</strong> (Saratoga)<br><a href="https://www.st-andrews.org" target="_blank">st-andrews.org</a></td>
+          <td>PreK–8</td>
+          <td><span class="tag tag-opt">Optional</span></td>
+          <td>WISC-V or WPPSI</td>
+          <td>Accepted if submitted within 2 years; explicitly not required. Equal consideration without it.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Almaden Country Day</strong><br><a href="https://www.almadencountrydayschool.org" target="_blank">almadencountrydayschool.org</a></td>
+          <td>K–8</td>
+          <td><span class="tag tag-opt">Learning Center Only</span></td>
+          <td>Neuropsychoeducational assessment</td>
+          <td>General admissions: no IQ test. The Learning Center (for learning differences): full neuropsych/psychoeducational assessment required.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>BASIS Independent SV</strong><br><a href="https://www.basisindependent.com" target="_blank">basisindependent.com</a></td>
+          <td>TK–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>TK–Grade 1: virtual Play Date. Grades 2–9: in-person Entrance Exam (academic). No IQ test; ISEE/SSAT not accepted.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Hillbrook School</strong><br><a href="https://www.hillbrook.org" target="_blank">hillbrook.org</a></td>
+          <td>JK–8</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Holistic process. No standardized or IQ tests required at any grade.</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>Castilleja School</strong><br><a href="https://www.castilleja.org" target="_blank">castilleja.org</a></td>
+          <td>6–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>ISEE/SSAT not required and not reviewed. Holistic admissions only.</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>Menlo School</strong><br><a href="https://www.menloschool.org" target="_blank">menloschool.org</a></td>
+          <td>6–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Test-optional; STAR Assessment (adaptive academic) required. No IQ test.</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>Crystal Springs Uplands</strong><br><a href="https://www.crystal.org" target="_blank">crystal.org</a></td>
+          <td>6–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>ISEE/SSAT not required. Writing sample, interview, transcripts.</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>Sacred Heart Schools, Atherton</strong><br><a href="https://www.shschools.org" target="_blank">shschools.org</a></td>
+          <td>PS–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Holistic admissions. No IQ/cognitive test mentioned in any division's requirements.</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><strong>Phillips Brooks School</strong><br><a href="https://www.phillipsbrooks.org" target="_blank">phillipsbrooks.org</a></td>
+          <td>PS–5</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Holistic. No IQ or standardized test required.</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td><strong>Pinewood School</strong><br><a href="https://www.pinewood.edu" target="_blank">pinewood.edu</a></td>
+          <td>K–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>No IQ test. Lower school: teacher/staff assessment day. Upper school: writing sample, ISEE (optional).</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td><strong>Waldorf School of the Peninsula</strong><br><a href="https://www.waldorfpeninsula.org" target="_blank">waldorfpeninsula.org</a></td>
+          <td>K–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Student assessment used for placement/observation. No IQ test.</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td><strong>Silicon Valley International (INTL)</strong><br><a href="https://www.siliconvalleyinternational.org" target="_blank">siliconvalleyinternational.org</a></td>
+          <td>PS–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Holistic. Language proficiency assessment for immersion programs; no IQ test.</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td><strong>Synapse School</strong><br><a href="https://www.synapseschool.org" target="_blank">synapseschool.org</a></td>
+          <td>K–8</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Project-based, SEL-focused admissions. No IQ or cognitive test mentioned.</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td><strong>Challenger School (Bay Area)</strong><br><a href="https://www.challengerschool.com" target="_blank">challengerschool.com</a></td>
+          <td>PS–8</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Academic placement test required (not IQ). Campus visit and interview.</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td><strong>Stratford Schools (Bay Area)</strong><br><a href="https://www.stratfordschools.com" target="_blank">stratfordschools.com</a></td>
+          <td>PS–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Kindergarten entrance exam (literacy/numeracy). High school: ISEE/SSAT. No IQ test.</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td><strong>Saint Francis High School</strong><br><a href="https://www.sfhs.com" target="_blank">sfhs.com</a></td>
+          <td>9–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>HSPT required (academic entrance exam, not IQ).</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td><strong>German International School SV</strong><br><a href="https://www.gissv.org" target="_blank">gissv.org</a></td>
+          <td>PS–12</td>
+          <td><span class="tag tag-no">Not Required</span></td>
+          <td>—</td>
+          <td>Transcripts, records, language proficiency. No IQ test.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Summary:</strong> Harker, Nueva, and Helios are your primary market — the only schools that mandate IQ testing. Tessellations and Saint Andrew's represent secondary demand. All other schools are off-cycle opportunities only (accommodation documentation, gifted program identification, parent-driven testing).
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🧠 Tests Required by These Schools</h3>
+      <ul>
+        <li><strong>WPPSI-IV</strong> — Wechsler Preschool &amp; Primary Scale of Intelligence, 4th Ed. (ages 2½–7 years, 7 months)</li>
+        <li><strong>WISC-V</strong> — Wechsler Intelligence Scale for Children, 5th Ed. (ages 6–16 years, 11 months)</li>
+        <li>Both tests yield a Full Scale IQ (FSIQ) composite score plus index scores (Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory, Processing Speed)</li>
+      </ul>
+      <p class="note">Both are published by Pearson Clinical. Combined kit cost ~$2,500–$3,500. Required: licensed psychologist (PhD, PsyD) or Licensed Educational Psychologist (LEP).</p>
+    </div>
+    <div class="card">
+      <h3>📋 IQ Score Benchmarks by School</h3>
+      <ul>
+        <li><strong>The Nueva School</strong> — ~130+ FSIQ (98th percentile); this is effectively a threshold, not a guarantee</li>
+        <li><strong>The Harker School</strong> — ~110–120+ for a K–2 interview invitation; not published officially</li>
+        <li><strong>Helios School</strong> — No minimum published; full profile reviewed; gifted-range expected in practice</li>
+        <li><strong>Tessellations</strong> — Gifted-range (120+) expected; no minimum published</li>
+      </ul>
+      <p class="note">Scores are one factor among several; schools also review play-based observations, teacher recommendations, and family interviews.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MARKET ANALYSIS                                        -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="market">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Market Analysis</h2>
+  </div>
+
+  <div class="sub-title">Annual Test Volume Estimation — Primary Schools</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>School</th>
+          <th>Est. Annual Applicants Needing IQ Test</th>
+          <th>Basis for Estimate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>The Harker School (K–2)</strong></td>
+          <td>400–600</td>
+          <td>~1,700 total applications; K–2 subset with ~15% acceptance rate; high volume due to prestige</td>
+        </tr>
+        <tr>
+          <td><strong>The Nueva School (PreK–8)</strong></td>
+          <td>300–500</td>
+          <td>Enrollment ~860 K–8 students; competitive gifted admissions cycle</td>
+        </tr>
+        <tr>
+          <td><strong>Helios School</strong></td>
+          <td>100–200</td>
+          <td>Smaller gifted school; growing enrollment</td>
+        </tr>
+        <tr>
+          <td><strong>Tessellations School</strong></td>
+          <td>50–100</td>
+          <td>Cupertino-based; growing; test strongly encouraged</td>
+        </tr>
+        <tr>
+          <td><strong>Optional submitters + other demand</strong></td>
+          <td>100–200</td>
+          <td>St. Andrew's optional submitters + GATE testing + Mensa qualification + parent-initiated testing</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td><strong>Total Estimated Annual Tests</strong></td>
+          <td colspan="2"><strong>950–1,600 tests/year &nbsp;=&nbsp; $665K–$1.3M annual market</strong> at $700–$825/test (current market rates)</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="sub-title">Seasonal Demand Cycle</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Demand Level</th>
+          <th>Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>June–August</td>
+          <td><span class="tag tag-yes">Peak — Early</span></td>
+          <td>Families begin booking early; Harker/Nueva/Helios deadlines loom; providers fill up fast</td>
+        </tr>
+        <tr>
+          <td>September–November</td>
+          <td><span class="tag tag-yes">Peak — Crunch</span></td>
+          <td>Highest demand; school deadlines concentrate in Nov–Dec; 1-week report turnaround is essential</td>
+        </tr>
+        <tr>
+          <td>December–January</td>
+          <td><span class="tag tag-opt">Moderate</span></td>
+          <td>Deadline crunch; late applicants; SAT/ACT accommodation documentation begins</td>
+        </tr>
+        <tr>
+          <td>February–May</td>
+          <td><span class="tag tag-opt">Lower</span></td>
+          <td>Off-peak; good time for comprehensive neuropsych evaluations; gifted program (GATE) referrals</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout gold">
+    <strong>Supply Constraint Signal:</strong> Multiple established competitors explicitly warn families that "appointments fill up quickly" and to "book today." This is not marketing language — it reflects real scarcity Sept–Dec. A new practice that opens capacity for this window can expect to fill a waitlist within 1–2 seasons without advertising.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>📈 Demand Beyond Admissions Testing</h3>
+      <ul>
+        <li><strong>Public Gifted (GATE) Testing</strong> — Santa Clara and Santa Cruz county school districts refer to private practitioners when school psychologists are unavailable</li>
+        <li><strong>Davidson Young Scholars</strong> — Requires IQ testing for membership qualification</li>
+        <li><strong>Mensa Qualification</strong> — Requires licensed IQ test score (98th percentile)</li>
+        <li><strong>SAT/ACT Accommodation Docs</strong> — College Board requires current (within 3 years) neuropsych or psychoeducational evaluation</li>
+        <li><strong>2e (Twice-Exceptional) Evaluations</strong> — Gifted + learning disability identification; schools and families increasingly seeking this</li>
+        <li><strong>Pediatrician Referrals</strong> — ADHD, developmental concerns, school readiness evaluations</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🌏 Underserved Bilingual Segment</h3>
+      <ul>
+        <li>South Bay has an enormous Mandarin-speaking applicant pool applying to Harker, Nueva, and Helios</li>
+        <li>Most established competitors offer English-only testing and feedback sessions</li>
+        <li>Mind &amp; Body Garden Psychology (Bay Area) has begun addressing this — but is focused on north bay</li>
+        <li>A Los Gatos / Saratoga area practice offering Mandarin-language intake, feedback, and report summaries has a meaningful differentiator in this community</li>
+        <li>Spanish-speaking families are a secondary bilingual opportunity, especially in the Santa Cruz corridor</li>
+      </ul>
+      <p class="note">Bilingual capacity commands a premium and drives word-of-mouth in tight-knit language communities.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- COMPETITORS & PRICING                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="competitors">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Competitive Landscape &amp; Pricing</h2>
+  </div>
+
+  <div class="callout red">
+    <strong>Critical Intel:</strong> Dr. Ginny Estupinian (Los Gatos) is the dominant market player — she holds "preferred psychologist" status at Harker, operates from 987 University Ave (Los Gatos), and maintains school-specific websites (harkertest.com, nuevaiqtest.com, heliosiqtest.com, iqtestforchildren.com). Preferred provider status is the primary competitive moat in this market. Getting on the approved list at even one school is the single most important business development action you can take.
+  </div>
+
+  <div class="sub-title">Known Competitors — South Bay / Los Gatos Area</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Location</th>
+          <th>Credential</th>
+          <th>Price</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-highlight">
+          <td><strong>Dr. Ginny Estupinian, PhD ABPP</strong></td>
+          <td>987 University Ave, Los Gatos 95032</td>
+          <td>Board-Certified Clinical Psychologist</td>
+          <td>$825</td>
+          <td><strong>Dominant player.</strong> Harker's designated preferred psychologist. School-specific websites across 4 domains. Online booking. 24/7 scheduling. Highest market visibility.</td>
+        </tr>
+        <tr>
+          <td><strong>Dr. Jennifer Kuhn, PhD</strong></td>
+          <td>Los Gatos, CA</td>
+          <td>Licensed Clinical Psychologist</td>
+          <td>$850–$1,100 (direct); $850 (associates)</td>
+          <td>Standalone IQ testing. 1-week report turnaround. 15-min feedback included. Associates available at lower rate.</td>
+        </tr>
+        <tr>
+          <td><strong>Los Gatos Psychological Assessments (Dr. Valerie Andrews)</strong></td>
+          <td>San Jose, CA</td>
+          <td>Licensed Clinical Psychologist</td>
+          <td>Not published</td>
+          <td>Neuropsychological evals for children/adolescents. IQ testing offered.</td>
+        </tr>
+        <tr>
+          <td><strong>Chi Huang, PhD — Education Neuropsychology</strong></td>
+          <td>Bay Area</td>
+          <td>Neuropsychologist</td>
+          <td>Not published</td>
+          <td>Specializes in private school admissions IQ testing (WISC-V, WPPSI). School-admissions focused.</td>
+        </tr>
+        <tr>
+          <td><strong>Appletree Psychological Services (Dr. Pan)</strong></td>
+          <td>Bay Area</td>
+          <td>Psychologist</td>
+          <td>WPPSI-IV: $1,000 / WISC-V: $1,150</td>
+          <td>Includes intake consultation + psychometrist administration. Premium tier. Highest published price in market.</td>
+        </tr>
+        <tr>
+          <td><strong>Shelley Sinclair, LEP</strong><br>(Bay Area IQ Test)</td>
+          <td>Los Altos</td>
+          <td>Licensed Educational Psychologist</td>
+          <td>Not published</td>
+          <td>On preferred lists for Harker, Nueva, and Helios. Positions as "boutique &amp; family owned."</td>
+        </tr>
+        <tr>
+          <td><strong>Mindboost Neuropsychological Services</strong></td>
+          <td>Los Altos</td>
+          <td>Neuropsychologists (Dr. Natalie &amp; Dr. John)</td>
+          <td>Not published</td>
+          <td>10+ years experience. Harker, Nueva, Helios focused. Established referral relationships.</td>
+        </tr>
+        <tr>
+          <td><strong>Turning Points Educational Solutions</strong></td>
+          <td>Bay Area</td>
+          <td>Not specified</td>
+          <td>Not published</td>
+          <td>10+ years supporting admissions IQ testing. Offers "basic" and "full" test versions.</td>
+        </tr>
+        <tr>
+          <td><strong>Old Town Psychology</strong></td>
+          <td>Bay Area</td>
+          <td>Not specified</td>
+          <td>$340 (WISC/WPPSI/WAIS)</td>
+          <td>Significantly lower price point. Budget tier. Targets cost-conscious families. Quality/credential unclear.</td>
+        </tr>
+        <tr>
+          <td><strong>Calm Down Kids</strong><br>(iq.calmdownkids.com)</td>
+          <td>Campbell, CA</td>
+          <td>Therapist</td>
+          <td>$700 flat fee</td>
+          <td>Sunday-only appointments. Year-round availability. Weekend model is a notable differentiator.</td>
+        </tr>
+        <tr>
+          <td><strong>Blueprint Evaluations</strong></td>
+          <td>California (telehealth)</td>
+          <td>Psychologist</td>
+          <td>$700</td>
+          <td>Remote/telehealth-only. Not accepted by most private schools — telehealth IQ tests generally invalid for admissions submission.</td>
+        </tr>
+        <tr>
+          <td><strong>Fairfax Place Therapy</strong></td>
+          <td>Bay Area</td>
+          <td>Clinician</td>
+          <td>Not published</td>
+          <td>Admissions cognitive assessments (WPPSI + WISC-V).</td>
+        </tr>
+        <tr>
+          <td><strong>Mind Matters (SF/Berkeley)</strong></td>
+          <td>SF Bay Area</td>
+          <td>Licensed Psychologists</td>
+          <td>Not published</td>
+          <td>Trainee-administered lower-fee testing available. Gifted/admissions focus. North Bay oriented.</td>
+        </tr>
+        <tr>
+          <td><strong>Mind &amp; Body Garden Psychology</strong></td>
+          <td>Bay Area</td>
+          <td>Assessment Team</td>
+          <td>Not published</td>
+          <td>Bilingual (Chinese-language support). Nueva/Harker focused. Only known bilingual provider in this market.</td>
+        </tr>
+        <tr>
+          <td><strong>Bay Area Family Therapy Services</strong></td>
+          <td>Bay Area</td>
+          <td>Psychologists</td>
+          <td>$3,000–$6,000</td>
+          <td>Full neuropsych evals (not IQ-only). Different price tier and service category.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Market Pricing Tiers</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>Price Range</th>
+          <th>What's Included</th>
+          <th>Representative Providers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Premium</strong></td>
+          <td>$1,000–$1,150</td>
+          <td>Full intake + psychometrist administration + detailed report + feedback</td>
+          <td>Appletree Psychological (Dr. Pan)</td>
+        </tr>
+        <tr class="row-highlight">
+          <td><strong>Standard (Market Center)</strong></td>
+          <td>$825–$1,100</td>
+          <td>2-hr test + full narrative report + feedback + school submission copies</td>
+          <td>Dr. Estupinian ($825), Dr. Kuhn ($850–$1,100)</td>
+        </tr>
+        <tr>
+          <td><strong>Mid-Tier</strong></td>
+          <td>$700</td>
+          <td>Test + scoring + brief report + feedback session</td>
+          <td>Calm Down Kids, Blueprint Evaluations</td>
+        </tr>
+        <tr>
+          <td><strong>Budget</strong></td>
+          <td>$340</td>
+          <td>Basic test + report, no frills</td>
+          <td>Old Town Psychology</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout green">
+    <strong>Market Center of Gravity:</strong> $700–$900 for a standalone admissions-focused IQ assessment. The dominant player (Dr. Estupinian) has anchored the market at $825. Entry at $825–$950 with a weekend/evening differentiator is the recommended positioning — you compete on access and speed, not price.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>✅ Standard Features You Must Match</h3>
+      <ul>
+        <li>Online booking with real-time calendar availability (24/7)</li>
+        <li>Multiple school submission copies included (typically 2–3 additional reports free)</li>
+        <li>1-week or faster report turnaround from test date</li>
+        <li>Feedback session included (30–60 min) with parent explanation of results</li>
+        <li>FSIQ score + all index scores in narrative format accepted by schools</li>
+        <li>Report on licensed psychologist letterhead with license number</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚀 Differentiation Gaps You Can Fill</h3>
+      <ul>
+        <li><strong>Weekend/evening appointments</strong> — Most competitors limit to weekday hours. Dual-income tech families highly value Saturday or Sunday slots. Calm Down Kids does Sunday-only as their entire model.</li>
+        <li><strong>Mandarin/bilingual capacity</strong> — Only one known competitor (Mind &amp; Body Garden) offers this, and they're north bay focused</li>
+        <li><strong>3–5 business day report turnaround</strong> — Faster than the 1-week standard; a real differentiator during crunch season</li>
+        <li><strong>Preferred provider list placement</strong> — The single biggest lever; contact Harker, Nueva, Helios admissions offices directly</li>
+        <li><strong>Year-round open scheduling</strong> — Competitors advertise limited slots; always having availability is a differentiator</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- BUSINESS SETUP                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="business">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>Business Setup — California Professional Psychological Corporation</h2>
+  </div>
+
+  <div class="callout red">
+    <strong>Critical California Rule:</strong> Psychologists CANNOT use an LLC in California. Under Section 2156.5 of the California Business &amp; Professions Code, psychologists are prohibited from limiting personal liability through an LLC structure. An LLC filing will be rejected by the California Secretary of State and could expose you to fines and Board of Psychology disciplinary action. Your two options are sole proprietorship (no liability protection — not recommended) or a California Professional Psychological Corporation (PC) — the correct and standard choice.
+  </div>
+
+  <div class="callout gold">
+    <strong>Naming Requirement:</strong> Your corporation name must include "Psychological Corporation," "Psychological Corp.," or "Psych. Corp." as a designator. It cannot include "LLC," "Inc." alone, or other non-compliant designators.
+  </div>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Draft &amp; File Articles of Incorporation — CA Secretary of State</strong>
+        <span>Must be specific to a psychology practice and comply with the Moscone-Knox Professional Corporation Act. The stated purpose must specifically reference providing psychological services. Filing fee: <strong>$100</strong>. File online or by mail. Turnaround: 1–3 business days online. <em>Strongly recommended: use a California attorney who specializes in professional psychology corporations. Errors can result in rejection or Board of Psychology disciplinary action. Cost: $500–$1,500, worth every dollar.</em></span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Draft Corporate Bylaws</strong>
+        <span>Must cover: shareholder meetings, officer roles, stock procedures, records policies, registered agent, fiscal year, and amendment procedures. Attorney-drafted: $500–$1,500. DIY templates available but attorney review recommended.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Action of Incorporator + Initial Board of Directors Meeting Minutes</strong>
+        <span>Formally transfers authority from the incorporator to the Board of Directors. Required to establish the governing framework. Handled with your attorney or DIY in Week 1.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Issue Shares</strong>
+        <span>As a solo neuropsychologist, all shares must be owned by you (a licensed psychologist). If you later bring in partners, they must also be licensed in a permissible profession. No outside investors; California professional corporation rules are strict on ownership.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <strong>Apply for an EIN — IRS.gov</strong>
+        <span>Federal Employer Identification Number. Free. Takes ~10 minutes online at IRS.gov. Required before opening a business bank account. Apply as soon as Articles of Incorporation are filed.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <strong>File Statement of Information — CA Secretary of State</strong>
+        <span>Due within 90 days of incorporating. Filing fee: <strong>$25</strong>. Must be renewed every two years. File online at bizfileonline.sos.ca.gov.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <strong>Elect S-Corporation Tax Status (Strongly Recommended)</strong>
+        <span>File IRS Form 2553 to elect S-Corp taxation within 75 days of incorporation. This allows you to pay yourself a reasonable salary and take additional profits as distributions, significantly reducing self-employment tax exposure on the distribution portion. At $300K+ annual gross, the tax savings are substantial. Tax attorneys who specialize in psychology practices uniformly recommend this election.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">8</div>
+      <div class="step-content">
+        <strong>Register the Corporation with the California Board of Psychology</strong>
+        <span>The Board requires the corporation itself to be certified — this is separate from your personal license. Contact the California Board of Psychology at psychology.ca.gov. Timeline: 2–4 weeks. Cost: varies (check current fee schedule). <em>Do not see clients under the corporate entity until this certification is in hand.</em></span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">9</div>
+      <div class="step-content">
+        <strong>Register with the California Franchise Tax Board</strong>
+        <span>California corporations pay an $800 minimum annual franchise tax regardless of revenue. Register and pay through the CA FTB at ftb.ca.gov. This is due for the first year even if the business generates no income.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">10</div>
+      <div class="step-content">
+        <strong>Obtain a Los Gatos Business License</strong>
+        <span>The City of Los Gatos requires a business license for any business operating within city limits. Apply through the City of Los Gatos Finance Department. Fee: approximately $100–$150/year. Required even if working from home office.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">11</div>
+      <div class="step-content">
+        <strong>Apply for NPI Numbers — NPPES</strong>
+        <span>National Provider Identifier required for all clinical billing. Apply free at nppes.cms.hhs.gov. You need two: <strong>Type 1 (Individual)</strong> — your personal NPI as a licensed neuropsychologist; <strong>Type 2 (Organizational)</strong> — your practice entity NPI. Even if starting self-pay only, you need these for superbills and any future insurance billing.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">12</div>
+      <div class="step-content">
+        <strong>Register with CAQH ProView</strong>
+        <span>Free registration at caqh.org/pro. Required for any future insurance credentialing. Start now even if you're self-pay only — the CAQH profile takes time to build and insurers check it during credentialing. Keep it updated annually.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">13</div>
+      <div class="step-content">
+        <strong>Obtain Malpractice Insurance</strong>
+        <span>Get coverage before seeing any clients. Popular options for psychologists: <strong>HPSO</strong> (hpso.com) and <strong>CPH &amp; Associates</strong> (cphins.com). Expect $800–$1,500/year for a solo neuropsychology practice. Get occurrence-based coverage, not claims-made, for long-term protection.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">14</div>
+      <div class="step-content">
+        <strong>Register with EDD if Hiring Employees</strong>
+        <span>Required if you employ a psychometrist or administrative staff. Register at edd.ca.gov. Required for payroll tax withholding, SDI, and unemployment insurance.</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="sub-title">Formation Checklist &amp; Cost Summary</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Agency / Where</th>
+          <th>Cost</th>
+          <th>Timeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>File Articles of Incorporation</td><td>CA Secretary of State</td><td>$100</td><td>1–3 business days online</td></tr>
+        <tr><td>Draft Bylaws + Board Minutes</td><td>Attorney or DIY</td><td>$0–$1,500</td><td>Week 1</td></tr>
+        <tr><td>Apply for EIN</td><td>IRS.gov</td><td>Free</td><td>Same day</td></tr>
+        <tr><td>File Statement of Information</td><td>CA Secretary of State</td><td>$25</td><td>Within 90 days</td></tr>
+        <tr><td>File IRS Form 2553 (S-Corp election)</td><td>IRS</td><td>Free</td><td>Within 75 days of incorporation</td></tr>
+        <tr><td>Board of Psychology Corp. Certification</td><td>psychology.ca.gov</td><td>Varies</td><td>2–4 weeks</td></tr>
+        <tr><td>CA Franchise Tax (minimum annual)</td><td>CA Franchise Tax Board</td><td>$800/year</td><td>First payment at filing</td></tr>
+        <tr><td>Los Gatos Business License</td><td>City of Los Gatos Finance Dept.</td><td>~$100–$150</td><td>Week 2–3</td></tr>
+        <tr><td>Apply for NPI (Type 1 + Type 2)</td><td>NPPES / nppes.cms.hhs.gov</td><td>Free</td><td>2–5 business days</td></tr>
+        <tr><td>Register CAQH ProView</td><td>caqh.org/pro</td><td>Free</td><td>Week 1–2</td></tr>
+        <tr><td>Malpractice Insurance</td><td>HPSO or CPH &amp; Associates</td><td>$800–$1,500/year</td><td>Same week as EIN</td></tr>
+        <tr><td>Open U.S. Bank Business Essentials account</td><td>U.S. Bank — Los Gatos branch</td><td>$0</td><td>Day 1 after EIN issued</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- BANKING & PAYMENTS                                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="banking">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2>Banking &amp; Payment Processing — U.S. Bank</h2>
+  </div>
+
+  <div class="callout green">
+    <strong>Yes — U.S. Bank Has Two Los Gatos Branches Near You:</strong><br>
+    • <strong>127 N. Santa Cruz Ave, Los Gatos, CA 95030</strong> — (408) 354-6676 — Downtown Los Gatos branch<br>
+    • <strong>14184 Blossom Hill Rd, Los Gatos, CA 95032</strong> — (408) 358-1868 — Blossom Hill branch (closer to ZIP 95032)<br>
+    Both support business banking. Make an appointment with a business banker before visiting.
+  </div>
+
+  <div class="sub-title">U.S. Bank Business Essentials® — The Product You Saw</div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>🏦 Checking Account Features</h3>
+      <ul>
+        <li><strong>$0 monthly maintenance fee</strong></li>
+        <li>Unlimited digital transactions (ACH, debit card, electronic deposits/transfers)</li>
+        <li>25 free teller/paper transactions per statement cycle ($0.50 each after)</li>
+        <li>Free business Visa debit card</li>
+        <li>Free ATM access at 13,000 U.S. Bank ATMs</li>
+        <li>Mobile check deposit</li>
+        <li>Cash flow forecasting dashboard</li>
+        <li>Bill pay for business</li>
+        <li>Integration with Gusto payroll</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💳 Integrated Payment Processing (Powered by Elavon)</h3>
+      <ul>
+        <li>Free mobile card reader (when applying online)</li>
+        <li>Free same-day access to funds — 7 days a week including weekends</li>
+        <li>$0 monthly software/POS fee</li>
+        <li><strong>In-person (swipe/tap/chip): 2.60% + $0.10</strong></li>
+        <li><strong>Online payments: 2.90% + $0.30</strong></li>
+        <li><strong>Keyed/manual entry: 3.50% + $0.15</strong></li>
+        <li>No long-term contract; no cancellation fees</li>
+        <li>Optional handheld terminal: $15/month rental</li>
+        <li>Zero fraud liability; PCI DSS compliant</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Current Promotion (valid through March 31, 2026):</strong> Earn a $400 cash bonus by depositing $5,000 in new money within 30 days of account opening, maintaining that balance for 60 days, and completing 6 qualifying transactions within 60 days.
+  </div>
+
+  <div class="sub-title">Processing Cost Reality Check for Your Practice</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Fee Collected</th>
+          <th>In-Person Card (2.6% + $0.10)</th>
+          <th>Online Invoice (2.9% + $0.30)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>$700</td><td>~$18.30</td><td>~$20.60</td></tr>
+        <tr><td>$825</td><td>~$21.55</td><td>~$24.23</td></tr>
+        <tr><td>$1,100</td><td>~$28.70</td><td>~$32.20</td></tr>
+        <tr><td>$3,500</td><td>~$91.10</td><td>~$101.80</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">At $825/test for 100 tests/year: ~$2,155 in processing fees (2.6% of revenue). Competitive with Square's flat-rate pricing. For a $3,500 neuropsych eval practice, fees run ~$1,093 per 12 evals/year. Manageable and predictable.</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="sub-title">What to Bring to Open the Account</div>
+  <div class="callout">
+    After your PC is formed and your EIN is issued, bring to the U.S. Bank branch:<br>
+    &nbsp;&nbsp;✓ &nbsp;EIN confirmation letter (from IRS)<br>
+    &nbsp;&nbsp;✓ &nbsp;Articles of Incorporation (filed/stamped by the CA Secretary of State)<br>
+    &nbsp;&nbsp;✓ &nbsp;Government-issued photo ID<br>
+    &nbsp;&nbsp;✓ &nbsp;Your Social Security number (and any authorized signers')<br>
+    &nbsp;&nbsp;✓ &nbsp;Statement of Information (if already issued)<br>
+    &nbsp;&nbsp;✓ &nbsp;Corporate Resolution or Bylaws showing authorized signers
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- HIPAA & COMPLIANCE                                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="hipaa">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2>HIPAA &amp; California Compliance</h2>
+  </div>
+
+  <div class="callout">
+    <strong>Required for all practices:</strong> Even cash-pay neuropsychology practices must comply with HIPAA. California also has the CMIA (Confidentiality of Medical Information Act), which is stricter than HIPAA in some areas. Non-compliance exposes you to civil penalties, Board of Psychology disciplinary action, and loss of client trust.
+  </div>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Conduct a HIPAA Security Risk Assessment</strong>
+        <span>Document where PHI (Protected Health Information) is stored, transmitted, and accessed. The HHS Office for Civil Rights provides a free Security Risk Assessment Tool at healthit.gov/topic/privacy-security-and-hipaa. Complete this before seeing any clients and repeat annually.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Sign Business Associate Agreements (BAAs) with All Vendors</strong>
+        <span>BAAs are required with any vendor who handles PHI: EHR/practice management software, cloud storage, billing services, transcription tools, email providers. Use HIPAA-compliant email: Google Workspace Business (with BAA signed) or Microsoft 365 Business. Do not use personal Gmail or standard Outlook.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Create a Notice of Privacy Practices (NPP)</strong>
+        <span>Required to be provided to all clients at first appointment. Must be posted on your website. Templates available from APA Practice Organization (apapracticecentral.org) and CAMFT. Have an attorney review your first draft.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Secure Client Records</strong>
+        <span>Use a HIPAA-compliant EHR (see Office &amp; Software section). Never store PHI on personal unencrypted devices. Enable full-disk encryption on your laptop (FileVault on Mac, BitLocker on Windows). Use a VPN on any public or shared network. Retain records per California law: 7 years for adults; until patient turns 19 for minors (or 7 years from treatment, whichever is longer).</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <strong>Complete Annual HIPAA Training</strong>
+        <span>Required for yourself and any staff or contractors with access to PHI. Free training at hhs.gov/hipaa. Document completion dates and keep records. HHS auditors ask for proof of training.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <strong>Create a Breach Response Plan</strong>
+        <span>Required under HIPAA Security Rule. Define how you will respond if PHI is accessed, used, or disclosed without authorization. HHS must be notified of breaches affecting 500+ individuals within 60 days. For smaller breaches, maintain a log and report to HHS annually.</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="callout green">
+    <strong>California-Specific Rules for Minor Clients:</strong> California requires that minors aged 12+ have certain confidentiality rights. Neuropsychological testing of minors typically involves parents/guardians as the clients/consent parties, but review CAMFT guidance on minor consent before finalizing your intake paperwork. The CMIA also restricts how information can be shared between parents in custody situations — a common scenario in private school admissions families.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- OFFICE & SOFTWARE                                      -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="office">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2>Office Space, Test Kits &amp; Software</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🏢 Office Space Options</h3>
+      <ul>
+        <li><strong>Sublease from another practitioner</strong> — Most cost-effective. $500–$1,500/month in the South Bay. Search on Therapyden, Psychology Today office listings, or contact local practices directly. Flexibility to rent by day.</li>
+        <li><strong>Medical office coworking</strong> — Options in the South Bay area. Includes HIPAA-compliant spaces designed for healthcare providers.</li>
+        <li><strong>Home office</strong> — Permissible if client-facing space is private, lockable, and soundproofed. Check Los Gatos zoning and HOA rules. Requires separate entrance recommended for professional appearance.</li>
+      </ul>
+      <p class="note">IQ testing requires a quiet, distraction-free room with a standard table. Minimum ~120 sq ft. No windows directly in child's line of sight. Sound dampening essential.</p>
+    </div>
+    <div class="card">
+      <h3>🧪 Test Kit Starter Set</h3>
+      <ul>
+        <li><strong>WPPSI-IV</strong> (Pearson Clinical) — $1,100–$1,600 — Required for PreK–age 7 applicants</li>
+        <li><strong>WISC-V</strong> (Pearson Clinical) — $1,200–$1,800 — Required for ages 6–16 applicants</li>
+        <li><strong>BASC-3</strong> (Pearson Clinical) — $400–$700 — Behavior rating scales; completes the picture</li>
+        <li><strong>BRIEF-2</strong> (PAR Inc.) — $300–$500 — Executive function rating; needed for comprehensive evals</li>
+        <li><strong>KTEA-3</strong> (Pearson) — $900–$1,400 — Achievement battery for full neuropsych evals</li>
+      </ul>
+      <p class="note">Starter budget: ~$3,000–$4,000 for WPPSI-IV + WISC-V + BASC-3. Add KTEA-3 for full neuropsych capability. All kits require proof of licensure to purchase. Order from pearsonassessments.com and parinc.com.</p>
+    </div>
+  </div>
+
+  <div class="sub-title">Software Stack</div>
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Category</th>
+          <th>Est. Monthly Cost</th>
+          <th>HIPAA Compliant</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SimplePractice</strong></td>
+          <td>EHR + Scheduling + Billing</td>
+          <td>$69–$99</td>
+          <td><span class="tag tag-yes">Yes (BAA)</span></td>
+          <td>Most popular for solo private practice. Includes telehealth, client portal, online intake forms, online payments.</td>
+        </tr>
+        <tr>
+          <td><strong>TherapyNotes</strong></td>
+          <td>EHR + Scheduling + Billing</td>
+          <td>$59–$99</td>
+          <td><span class="tag tag-yes">Yes (BAA)</span></td>
+          <td>Strong alternative; good billing module; slightly more clinical focus.</td>
+        </tr>
+        <tr>
+          <td><strong>Zoom for Healthcare</strong></td>
+          <td>Telehealth (feedback sessions)</td>
+          <td>~$17/month</td>
+          <td><span class="tag tag-yes">Yes (BAA)</span></td>
+          <td>Use for remote parent feedback sessions only — IQ testing itself must be in-person.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Workspace Business</strong></td>
+          <td>Email + Cloud Storage + Docs</td>
+          <td>$12–$18/user</td>
+          <td><span class="tag tag-yes">Yes (with BAA)</span></td>
+          <td>Sign BAA in Google Admin console. Use for all client-related email and document storage.</td>
+        </tr>
+        <tr>
+          <td><strong>Microsoft 365 Business</strong></td>
+          <td>Word + Cloud Storage</td>
+          <td>$6–$22/user</td>
+          <td><span class="tag tag-yes">Yes (BAA available)</span></td>
+          <td>Essential for report writing in Word. BAA available for Business plans.</td>
+        </tr>
+        <tr>
+          <td><strong>Acuity Scheduling</strong></td>
+          <td>Client Scheduling</td>
+          <td>$20</td>
+          <td><span class="tag tag-opt">With BAA</span></td>
+          <td>Good if not using SimplePractice. Integrates with website. 24/7 self-booking for clients.</td>
+        </tr>
+        <tr>
+          <td><strong>Heard</strong></td>
+          <td>Bookkeeping + Tax</td>
+          <td>$149</td>
+          <td><span class="tag tag-yes">Yes</span></td>
+          <td>Purpose-built for therapists and psychologists. Integrates with SimplePractice. Handles quarterly taxes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PRICING STRATEGY                                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="pricing">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <h2>Your Pricing Strategy</h2>
+  </div>
+
+  <div class="callout green">
+    <strong>Recommended Positioning:</strong> Enter at the Standard/Premium tier ($850–$950 for IQ testing). Do not compete on price with the budget tier — you are a licensed neuropsychologist with full clinical credentials, and the market already has established providers at $825. Price at or slightly above market center to signal quality, then differentiate on access (weekend hours, fast turnaround, bilingual capacity).
+  </div>
+
+  <div class="pb-table-wrap">
+    <table class="pb-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>What's Included</th>
+          <th>Clinician Time</th>
+          <th>Recommended Fee</th>
+          <th>Effective Hourly</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Admissions IQ Assessment — Single Test</strong></td>
+          <td>WPPSI-IV or WISC-V; full narrative report; 30-min parent feedback; 2 additional school submission copies</td>
+          <td>~3–4 hrs</td>
+          <td><span class="price-main">$895</span><span class="price-unit">flat</span></td>
+          <td>$224–$298/hr</td>
+        </tr>
+        <tr class="row-highlight">
+          <td><strong>Admissions IQ Assessment — Weekend/Evening Premium</strong></td>
+          <td>Same as above; Saturday or evening appointment</td>
+          <td>~3–4 hrs</td>
+          <td><span class="price-main">$995</span><span class="price-unit">flat</span></td>
+          <td>$249–$332/hr</td>
+        </tr>
+        <tr>
+          <td><strong>Bilingual Assessment (Mandarin/Spanish)</strong></td>
+          <td>IQ testing with bilingual administration and Mandarin/Spanish-language feedback session</td>
+          <td>~4–5 hrs</td>
+          <td><span class="price-main">$1,100</span><span class="price-unit">flat</span></td>
+          <td>$220–$275/hr</td>
+        </tr>
+        <tr>
+          <td><strong>Full Psychoeducational Evaluation</strong></td>
+          <td>IQ + achievement battery (KTEA-3); full report with recommendations; 60-min feedback; accommodation letter</td>
+          <td>~10–12 hrs</td>
+          <td><span class="price-main">$3,200</span><span class="price-unit">flat</span></td>
+          <td>$267–$320/hr</td>
+        </tr>
+        <tr>
+          <td><strong>Comprehensive Neuropsych Evaluation</strong></td>
+          <td>Full battery: IQ + achievement + memory + executive function + behavior (BASC-3, BRIEF-2); detailed report; 90-min feedback; school/clinician letter</td>
+          <td>~18–22 hrs</td>
+          <td><span class="price-main">$4,800</span><span class="price-unit">flat</span></td>
+          <td>$218–$267/hr</td>
+        </tr>
+        <tr>
+          <td><strong>Records Review / Second Opinion</strong></td>
+          <td>Review of prior testing reports; written summary memo; 45-min consultation</td>
+          <td>~3–4 hrs</td>
+          <td><span class="price-main">$750</span><span class="price-unit">flat</span></td>
+          <td>$188–$250/hr</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>💰 Deposit &amp; Cancellation Policy</h3>
+      <ul>
+        <li>Require a <strong>50% non-refundable deposit</strong> at scheduling to hold the appointment</li>
+        <li>Cancellations within 5 business days forfeit the deposit</li>
+        <li>This is standard in the field and expected by families in this market</li>
+        <li>Balance due at time of service (day of testing)</li>
+        <li>Report released upon receipt of full payment</li>
+      </ul>
+      <p class="note">The deposit policy protects hours you've blocked. An open slot during peak season (Sept–Nov) that cancels last-minute costs you $895+ in lost revenue.</p>
+    </div>
+    <div class="card">
+      <h3>📄 Superbill Policy</h3>
+      <ul>
+        <li>Admissions IQ testing is almost never covered by insurance — inform families upfront</li>
+        <li>Comprehensive neuropsych evaluations <em>may</em> be partially reimbursable — provide superbills on request</li>
+        <li>Superbill must include: CPT codes, your NPI, your license number, diagnosis codes, dates of service</li>
+        <li>CPT codes for neuropsych testing: 96130 (eval, first hour), 96131 (each additional hour), 96136 (test admin, first 30 min), 96137 (each additional 30 min)</li>
+        <li>Families self-submit to their insurance; reimbursement is between them and their insurer</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MARKETING & REFERRALS                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="marketing">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <h2>Marketing &amp; Referral Strategy</h2>
+  </div>
+
+  <div class="callout gold">
+    <strong>#1 Priority — Get on the Preferred Provider Lists:</strong> Contact the admissions offices at Harker, Nueva, Helios, and Tessellations directly to inquire about the process for being added to their approved/preferred provider lists. This is the primary referral engine in this market. Dr. Estupinian's dominant position stems almost entirely from being Harker's designated preferred provider. Getting on even one list is worth more than any amount of advertising.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🔗 High-Value Referral Sources</h3>
+      <ul>
+        <li><strong>Private school admissions offices</strong> — Harker, Nueva, Helios, Tessellations preferred lists</li>
+        <li><strong>Educational therapists and learning specialists</strong> — They see families early in the process and are trusted advisors</li>
+        <li><strong>Pediatric primary care physicians</strong> — Los Gatos, Saratoga, Los Altos Hills, Atherton pediatric practices</li>
+        <li><strong>Child psychiatrists and developmental pediatricians</strong> — Ongoing referral relationships once established</li>
+        <li><strong>Private school counselors and admission consultants</strong> — They advise dozens of families per year</li>
+        <li><strong>Parent community networks</strong> — Nextdoor professional listings, "Los Altos Parents," "Palo Alto Parents Network" Facebook groups</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🌐 Online Presence (Must-Haves)</h3>
+      <ul>
+        <li><strong>Psychology Today profile</strong> — $30/month. Most families searching "neuropsychologist Los Gatos" will find you here first. Include specialties: gifted testing, private school admissions, bilingual.</li>
+        <li><strong>Google Business Profile</strong> — Free. Critical for "IQ testing near me" searches. Add photos of your space, your credentials, services, and hours including weekends.</li>
+        <li><strong>Practice website</strong> — Squarespace or Wix (~$20/month). Include: services, FAQ on what to expect, school submission information, online booking link. SEO-optimize for "Harker IQ test," "WPPSI Los Gatos," "private school admission testing Silicon Valley."</li>
+        <li><strong>School-specific landing pages</strong> — Consider dedicated pages for harker-iq-testing, nueva-iq-testing (as internal pages, not separate domains initially)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📅 Admission Season Calendar</h3>
+      <ul>
+        <li><strong>March–May:</strong> Open your fall scheduling window. Announce availability to referral network.</li>
+        <li><strong>June–August:</strong> Begin accepting bookings for fall testing season. Build waitlist.</li>
+        <li><strong>Sept–Nov:</strong> Peak testing season. Run at full capacity. 1-week (or faster) turnaround critical.</li>
+        <li><strong>December–January:</strong> Late deadlines; SAT/ACT accommodation documentation season begins.</li>
+        <li><strong>February–May:</strong> Off-peak. Accept comprehensive neuropsych evaluations. Continue referral development. Attend local APA chapter events.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💬 Messaging That Resonates</h3>
+      <ul>
+        <li>"Full results in 3–5 business days — not 6 months"</li>
+        <li>"Weekend and evening appointments available"</li>
+        <li>"Reports accepted at Harker, Nueva, Helios, and all major Bay Area private schools"</li>
+        <li>"Licensed neuropsychologist — PhD-level, board-eligible"</li>
+        <li>"Bilingual assessment available — Mandarin and English"</li>
+        <li>"One test sent to multiple schools at no extra charge"</li>
+      </ul>
+      <p class="note">Keep all public-facing language parent-friendly. Avoid clinical acronyms in marketing. Parents want to know: how fast, how much, and will the school accept it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAUNCH TIMELINE                                        -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="pb-section" id="timeline">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <h2>Launch Timeline — 90-Day Plan</h2>
+  </div>
+
+  <div class="callout gold">
+    <strong>Goal:</strong> First paying client within 90 days. If you're starting in Q1/Q2 2026, you have time to be fully operational and building your preferred provider relationships before the June–August early booking window for fall 2026's testing season.
+  </div>
+
+  <ul class="step-list">
+    <li>
+      <div class="step-num">W1–2</div>
+      <div class="step-content">
+        <strong>Legal &amp; Financial Foundation</strong>
+        <span>Engage California attorney specializing in professional psychology corporations. File Articles of Incorporation with CA Secretary of State ($100). Draft Bylaws and initial Board minutes. Apply for EIN at IRS.gov (same day). Purchase malpractice insurance (HPSO or CPH &amp; Associates). Open U.S. Bank Business Essentials account (bring EIN + Articles + ID). Apply for NPI Type 1 and Type 2 at nppes.cms.hhs.gov. Register at CAQH ProView.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">W3–4</div>
+      <div class="step-content">
+        <strong>Board of Psychology Certification + HIPAA Setup</strong>
+        <span>Submit PC certification application to California Board of Psychology (psychology.ca.gov). Complete HIPAA Security Risk Assessment (HHS SRA Tool). Set up HIPAA-compliant email (Google Workspace with BAA). Choose and configure EHR (SimplePractice recommended). Create Notice of Privacy Practices and intake forms. File IRS Form 2553 (S-Corp election) — do not miss the 75-day window. File Statement of Information with CA Secretary of State ($25). Apply for Los Gatos Business License.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">W5–6</div>
+      <div class="step-content">
+        <strong>Space, Test Kits &amp; Technology</strong>
+        <span>Secure office space (sublease or home office). Order test kits from Pearson (WPPSI-IV + WISC-V) and PAR Inc. (BASC-3, BRIEF-2) — allow 2–3 weeks for delivery and licensure verification. Set up online scheduling (Acuity or SimplePractice calendar). Build practice website (Squarespace or Wix). Create Psychology Today profile. Set up Google Business Profile. Configure payment processing through U.S. Bank Business Essentials (Elavon). Practice test administration and report template development.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">W7–8</div>
+      <div class="step-content">
+        <strong>Referral Network Outreach + School Preferred List Applications</strong>
+        <span>Contact admissions offices at Harker, Nueva, Helios, and Tessellations — ask about the preferred provider application process and criteria. Send professional introduction letters to 20–30 referral sources (pediatricians, educational therapists, school counselors in the Saratoga/Los Gatos/Los Altos Hills area). Attend local professional networking events (Santa Cruz APA chapter, Santa Clara County psychology association). Post in parent Facebook groups (community-appropriate format). Soft-launch LinkedIn professional page.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">W9–10</div>
+      <div class="step-content">
+        <strong>First Clients + Process Refinement</strong>
+        <span>Begin accepting scheduling deposits. Complete first 2–3 evaluations. Time your workflow from booking to report delivery — target 5 business days or less. Refine report templates. Solicit feedback from first clients (net promoter-style). Ask satisfied clients for Google Business Profile reviews. Adjust any pricing or process based on market response.</span>
+      </div>
+    </li>
+    <li>
+      <div class="step-num">W11–12</div>
+      <div class="step-content">
+        <strong>Scale &amp; Optimize</strong>
+        <span>Review intake-to-report timeline; systematize the workflow. Build a waitlist management process for peak season. Evaluate whether to hire a psychometrist for test administration efficiency (frees you for report writing and feedback — significantly increases throughput). Track revenue per evaluation hour. Set Q3/Q4 capacity targets. Follow up with school admissions offices re: preferred list status.</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="callout green">
+    <strong>90-Day Financial Milestone:</strong> If you complete 8 IQ evaluations in your first 90 days at $895 each, gross revenue is $7,160 for the quarter. This covers your startup costs. By month 6, with referral relationships building and preferred list status in process, a realistic solo practice trajectory is 6–10 evaluations/month at $895–$4,800 depending on mix — reaching $150,000–$300,000 annualized by end of Year 1. A solo neuropsychologist in this market with established referral relationships and a preferred provider listing commonly achieves $200,000–$400,000+ annual gross within 18–24 months.
+  </div>
+</div>
+
+</div><!-- end .pb-body -->
+
+<div class="pb-footer">
+  <p><strong>Neuropsych Practice Playbook — Santa Cruz / Silicon Valley &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; February 2026</strong></p>
+  <p style="margin-top:8px;">This document is for planning purposes only and does not constitute legal, financial, or clinical advice. Consult a California attorney specializing in professional psychology corporations, a CPA, and the California Board of Psychology before making business decisions. School testing requirements are subject to change — verify directly with admissions offices annually.</p>
+</div>
+
+<script>
+// Smooth scroll on nav click
+document.querySelectorAll('.toc-bar a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('.pb-section[id]');
+const navLinks = document.querySelectorAll('.toc-bar a');
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.toc-bar a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-52px 0px -55% 0px', threshold: 0 });
+
+sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
